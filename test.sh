@@ -414,6 +414,26 @@ if [[ "$logic_status" -ne 0 ]]; then
     fail "all logic assertions pass" "see failures above"
 fi
 
+# ── libtci: a zero with precision 0 ─────────────────────────────────────────
+
+printf_dir=$(mktemp -d)
+cat > "$printf_dir/zero.c" <<'EOC'
+#include "libtci.h"
+
+int main(void)
+{
+    tci_printf("%.0d|%5.0x|\n", 0, 0u);
+    return (0);
+}
+EOC
+gcc -I libtci "$printf_dir/zero.c" libtci/libtci.a -o "$printf_dir/zero"
+if [[ "$("$printf_dir/zero")" == "|     |" ]]; then
+    pass "tci_printf prints no digits for a zero with precision 0"
+else
+    fail "tci_printf prints no digits for a zero with precision 0"
+fi
+rm -rf "$printf_dir"
+
 # ── headless smoke test of the real binary ───────────────────────────────────
 
 # assets/ ships only font.ttf; the sprites and sounds are generated. Without
