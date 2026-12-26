@@ -6,7 +6,7 @@
 **      ahead, side = how far left/right of centre)
 **   2. h = WINDOW_H / depth  -- the whole technique in one line
 **   3. reuse the same divide for the horizontal position, so a
-**      billboard drifts toward screen centre as it gets close, the
+**      billboard drifts away from screen centre as it gets close, the
 **      same way its height grows
 ** Anything behind the near plane is marked not visible and every
 ** other field is left unset -- the caller must check `visible` first.
